@@ -104,7 +104,7 @@ const page = { ride: null, moving: false };
     words.forEach((el, k) => { el.classList.toggle('on', k === i); el.inert = k !== i; });
     dots.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     stage.dataset.line = words[i].dataset.line; back.disabled = i === 0;
-    if (i) { const b = document.createElement('b'); b.textContent = 'Stop '; count.replaceChildren(b, `${i} of ${N - 1}`); } else count.textContent = `${N - 1} stops`; next.firstElementChild.textContent = !i ? 'Start the ride' : i === N - 1 ? 'See the details' : 'Next: ' + names[i + 1];
+    if (i) { const b = document.createElement('b'); b.textContent = 'Stop '; count.replaceChildren(b, `${i} of ${N - 1}`); } else count.textContent = `${N - 1} stops`; const say = next.firstElementChild; if (i && i < N - 1) { const b = document.createElement('b'); b.textContent = 'Next: '; say.replaceChildren(b, names[i + 1]); next.setAttribute('aria-label', 'Next: ' + names[i + 1]); } else { say.textContent = i ? 'See the details' : 'Start the ride'; next.removeAttribute('aria-label'); }
   }
 
   function frame(now) {
